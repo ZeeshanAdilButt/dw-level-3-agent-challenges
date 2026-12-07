@@ -22,7 +22,7 @@ Run the starter and ask the first question in the chat page. It answers "I don't
 
 ## Step 2: write the loop (30 min)
 
-Your gap is the block in [`app/core.py`](../../../app/core.py#L241-L247) that starts at the line `YOUR TURN: lab 1 part 2` (the line numbers here are the finished reference, so search your own file for that text). The finished reference splits the work into small functions you can read when you are stuck, but write yours in the shape you like:
+Your gap is the `handle` method of the `Agent` class in [`app/core.py`](../../../app/core.py#L241-L243). Search your file for `def handle`. On the starter it only answers "I don't know yet." with no citation, and you replace it so it takes one `Message` and returns one `Reply`. The helpers it can call (`retrieve_turn`, `chat`, `parse_citations`, `_reply`, `self.idem` and `request_hash`) already ship in the same file, so read their short bodies first. The finished reference splits the work into small functions you can read when you are stuck, but write yours in the shape you like:
 
 - **Retrieve and prompt (10 min).** [`retrieve_turn`](../../../app/core.py#L119-L125) gets the chunks, and [`build_messages`](../../../app/agents/base.py#L83-L97) builds the messages, history first.
 - **The call and the citations (10 min).** [`chat`](../../../app/core.py#L128-L135) calls the model and records the usage. Then [`parse_citations`](../../../app/core.py#L100-L107) keeps only delivered ids.
